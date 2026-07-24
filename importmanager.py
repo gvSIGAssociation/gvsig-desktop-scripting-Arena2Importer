@@ -17,7 +17,7 @@ from org.gvsig.tools.swing.api import ToolsSwingLocator
 from org.gvsig.tools.dynobject import  DynObjectValueItem
 
 class ReportAttribute(object):
-  def __init__(self, name, javatype, size=None, label=None, isEditable=False, availableValues=None, cellEditor=None):
+  def __init__(self, name, javatype, size=None, label=None, isEditable=False, availableValues=None, cellEditor=None, group = None):
     self.__name = name
     self.__javatype = javatype
     self.__size = size
@@ -25,7 +25,7 @@ class ReportAttribute(object):
     self.__isEditable = isEditable
     self.__cellEditor = cellEditor
     self.__availableValues = availableValues
-    #print "ReportAttribute(%r) %r" % (self.__name, self.__availableValues)
+    self.__group = group
 
   def getLabel(self):
     if self.__label == None:
@@ -44,6 +44,9 @@ class ReportAttribute(object):
   def getSize(self):
     return self.__size
 
+  def getGroup(self):
+    return self.__group
+
   def isEditable(self):
     return self.__isEditable
     
@@ -51,13 +54,11 @@ class ReportAttribute(object):
     self.__isEditable=editable
     
   def getAvailableValues(self):
-    #print "ReportAttribute(%r).getAvailableValues(1) %r" % (self.__name, self.__availableValues)
     if self.__availableValues == None:
       return None
     l = list()
     for code,label in self.__availableValues.iteritems():
       l.append(DynObjectValueItem(code,label))
-    #print "ReportAttribute(%r).getAvailableValues(2) %r" % (self.__name, l)
     return l
 
   def setAvailableValues(self, availableValues):
@@ -114,7 +115,9 @@ class ImportManager(object):
   def addRuleErrorCode(self, errcode, description ):
     self.__ruleErrorCodes[errcode] = description
 
-  def addReportAttribute(self, name, javatype, size=None, label=None, isEditable=False, availableValues=None, cellEditor=None):
+  def addReportAttribute(self, name, javatype, size=None, label=None, isEditable=False, availableValues=None, cellEditor=None, group=None):
+    if isinstance(availableValues, basestring):
+      availableValues = self.getAvailableValuesOfDictionary(availableValues)
     if self.__reportAttributes.has_key(name):
       desc = self.__reportAttributes[name]
       if desc.getAvailableValues() == None:
@@ -124,7 +127,7 @@ class ImportManager(object):
       if not desc.isEditable():
         desc.setEditable(isEditable)
     else:
-      desc = ReportAttribute(name, javatype, size=size, label=label, availableValues=availableValues, cellEditor=cellEditor, isEditable=isEditable)
+      desc = ReportAttribute(name, javatype, size=size, label=label, availableValues=availableValues, cellEditor=cellEditor, isEditable=isEditable, group=group)
       self.__reportAttributes[name] = desc
 
   def getReportAttributes(self):
@@ -173,7 +176,7 @@ class ImportManager(object):
 
   def createImportProcess(self, files, workspace, report, status=None, transforms=None, deleteChildrensAlways = True, postprocess = None):
     from addons.Arena2Importer.importprocess import ImportProcess
-    process = ImportProcess(self, files, workspace, report, status, transforms, deleteChildrensAlways = deleteChildrensAlways, postprocess = postprocess)
+    process = ImportProcess(self, files, workspace, report, status=status, transforms=transforms, deleteChildrensAlways = deleteChildrensAlways, postprocess = postprocess)
     return process
     
 
@@ -222,6 +225,21 @@ class ImportManager(object):
 
   def createPostProcessProcess(self, workspace, names, expressionFilter, status):
     return PostProcessProcess(self, workspace, names, expressionFilter, status)
+
+  def getAvailableValuesOfDictionary(self, dictName):
+    from addons.Arena2Reader.arena2readerutils import getOpenStoreParametersOfDictionary
+    from org.gvsig.tools.dispose import DisposeUtils
+    from org.gvsig.fmap.dal import DALLocator
+    
+    params = getOpenStoreParametersOfDictionary(dictName)
+    dataManager = DALLocator.getDataManager()
+    store = dataManager.openStore(params.getProviderName(), params)
+    valores = OrderedDict()
+    valores[None]=""
+    for f in store.getFeatureSet():
+      valores[f["ID"]]="%2d - %s"%(f["ID"],f["DESCRIPCION"])
+    DisposeUtils.disposeQuietly(store)
+    return valores
 
 class PostProcessProcess(Runnable):
   def __init__(self, importManager, workspace, names, expressionFilter, status):

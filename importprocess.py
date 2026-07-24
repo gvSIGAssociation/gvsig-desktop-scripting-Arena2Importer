@@ -81,7 +81,11 @@ class ImportProcess(Runnable):
         if input_store == None:
           self.status.abort()
           return
-
+        
+        sourceRepository = input_store.getStoresRepository()
+        for transform in self.transforms:
+          transform.setSourceRepository(sourceRepository)
+        
         children = input_store.getChildren()
   
         count = 0
@@ -97,8 +101,6 @@ class ImportProcess(Runnable):
   
         name = "ARENA2_ACCIDENTES"
         self.status.message("Importando %s (%s)..." % (name,fname_tail))
-        #print "Import "+name+"..."
-        #sourceStore = input_store
         targetStore = ( repo.getStore(name), repo.getStore(name))
         self.copyTableAccidentes(input_store, targetStore)
         DisposeUtils.dispose(targetStore[0])
@@ -106,7 +108,6 @@ class ImportProcess(Runnable):
         
         for name in children.keySet():
             self.status.message("Importando %s (%s)..." % (name,fname_tail))
-            #print "Import "+name+"..."
             sourceStore = children.get(name)
             targetStore = repo.getStore(name)
             if name == "ARENA2_INFORMES":

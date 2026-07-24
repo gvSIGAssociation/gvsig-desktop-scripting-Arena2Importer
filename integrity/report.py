@@ -158,6 +158,7 @@ class Report(AbstractTableModel):
     eft = storeparams.getDefaultFeatureType()
     eft.setLabel("Incidencias importacion ARENA2")
     eft.setHasOID(False)
+    eft.getTags().set("dynform.layoutmode", "separators")
     eft.add("ID", 'STRING', 40).setHidden(True).setIsPrimaryKey(True)
     eft.add("SELECTED", "BOOLEAN").setLabel("Importar").getTags().set("editable",True)
     eft.add("ID_ACCIDENTE", "STRING", 20).setLabel("Cod.accidente").getTags().set("editable",False)
@@ -174,6 +175,7 @@ class Report(AbstractTableModel):
       desc.setAvailableValues(attr.getAvailableValues())
       desc.getTags().set("editable",attr.isEditable())
       desc.setLabel(attr.getLabel())
+      desc.setGroup(attr.getGroup())
       #trace("Create ISSUES store: %s, size=%s, label=%r, editable=%s, values=%s" % (attr.getName(), attr.getSize(), attr.getLabel(), attr.isEditable(), attr.getAvailableValues()))
     
     serverExplorer.add("H2Spatial",storeparams,False)

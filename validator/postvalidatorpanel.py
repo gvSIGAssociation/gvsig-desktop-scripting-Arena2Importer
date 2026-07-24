@@ -163,12 +163,15 @@ class PostValidatorPanel(FormPanel):
         conn = entry.getExplorerParameters()
         workspace = dataManager.createDatabaseWorkspaceManager(conn)
         try:
-          try:
-            gvsig.logger("Checking workspace %s" % workspace.getServerExplorerParameters().getUrl())
-          except:
-            gvsig.logger("Checking workspace %s" % workspace.getServerExplorerParameters())
           if workspace.isValidStoresRepository():
-            model.addElement(LabeledValueImpl(workspace.getLabel(), workspace))
+            label = workspace.getLabelOrId()
+            if label in (None,""):
+              label = conn.getUrl()
+            else:
+              label = label + " [" + conn.getUrl() + "]"
+            if workspace.isConnected():
+              label = "<html><b>%s</b></html>"%label
+            model.addElement(LabeledValueImpl(label, workspace))
             if "arena" in workspace.getId().lower():
               select = n
             n += 1
@@ -215,7 +218,6 @@ class PostValidatorPanel(FormPanel):
       for row in xrange(selectionModel.getMinSelectionIndex(), selectionModel.getMaxSelectionIndex()+1):
         if selectionModel.isSelectedIndex(row):
           row = self.tblIssues.convertRowIndexToModel(row)
-          print "report.setSelected(%s, %s)" % (row, select)
           report.setSelected(row, select)
   
   def btnModifyIssues_click(self, *args):
@@ -228,13 +230,18 @@ class PostValidatorPanel(FormPanel):
     for attr in ft:
       isHidden = not attr.getTags().getBoolean("editable",False)
       attr.setHidden(isHidden)
-      #print "%s.isHidden() %s" % (attr.getName(), isHidden)
-    f = store.createNewFeature(ft,False)
+    if selectionModel.getMinSelectionIndex() == selectionModel.getMaxSelectionIndex():
+      row = self.tblIssues.convertRowIndexToModel(selectionModel.getMinSelectionIndex())
+      issue = report.getIssue(row)
+      f = store.createNewFeature(ft,issue)
+    else:
+      f = store.createNewFeature(ft,False)
     dynformManager = DynFormLocator.getDynFormManager()
     x = f.getAsDynObject()
     form = dynformManager.createJDynForm(ft)
+    form.setValues(x)
     winManager = ToolsSwingLocator.getWindowManager()
-    form.asJComponent().setPreferredSize(Dimension(400,200))
+    form.asJComponent().setPreferredSize(Dimension(500,400))
     dialog = winManager.createDialog(form.asJComponent(), "Modificar incidencias", None, winManager.BUTTONS_OK_CANCEL)
     dialog.show(winManager.MODE.DIALOG)
     if dialog.getAction() == winManager.BUTTON_OK:
@@ -259,9 +266,13 @@ class PostValidatorPanel(FormPanel):
     self.btnCancelTask.setVisible(visible)
 
   def issuesMessage(self, s):
+    if not isinstance(s, basestring):
+      s=str(s)
     self.lblIssuesMessage.setText(s)
 
   def message(self, s):
+    if not isinstance(s, basestring):
+      s=str(s)
     self.lblTaskMessage.setText(s)
     self.lblTaskMessage.setVisible(True)
 
@@ -274,7 +285,7 @@ class PostValidatorPanel(FormPanel):
     self.btnVerAccidente2.setEnabled(True)
     self.btnModifyIssues.setEnabled(True)
     model = self.tblIssues.getModel()
-    x = model.getValueAt(row,model.getColumnCount()-1)
+    x = model.getValueAt(row,3) #model.getColumnCount()-1)
     self.issuesMessage(x)
     
   def doDBChanged(self, *args):
@@ -321,7 +332,8 @@ class PostValidatorPanel(FormPanel):
 
       self.setVisibleTaskStatus(status.isAborted())
     except:
-      print "Ups!, se ha producido un error"
+      ex = sys.exc_info()[1]
+      print "Ups!, se ha producido un error. %s"% str(ex)
 
   def btnRemoveIssues_click(self, *args):
     self.report.removeAll()

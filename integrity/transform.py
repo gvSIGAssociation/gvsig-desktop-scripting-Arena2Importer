@@ -6,6 +6,7 @@ import gvsig
 class Transform(object):
   def __init__(self, factory):
     self.__factory = factory
+    self.__sourceRepository = None
 
   def getName(self):
     return self.__factory.getName()
@@ -15,6 +16,12 @@ class Transform(object):
 
   def restart(self):
     pass
+
+  def setSourceRepository(self, repo):
+    self.__sourceRepository = repo
+
+  def getSourceRepository(self):
+    return self.__sourceRepository
 
 
 class TransformFactory(object):

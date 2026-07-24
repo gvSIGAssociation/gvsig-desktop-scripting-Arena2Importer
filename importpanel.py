@@ -321,13 +321,18 @@ class ImportPanel(FormPanel):
     for attr in ft:
       isHidden = not attr.getTags().getBoolean("editable",False)
       attr.setHidden(isHidden)
-      #print "%s.isHidden() %s" % (attr.getName(), isHidden)
-    f = store.createNewFeature(ft,False)
+    if selectionModel.getMinSelectionIndex() == selectionModel.getMaxSelectionIndex():
+      row = self.tblIssues.convertRowIndexToModel(selectionModel.getMinSelectionIndex())
+      issue = report.getIssue(row)
+      f = store.createNewFeature(ft,issue)
+    else:
+      f = store.createNewFeature(ft,False)
     dynformManager = DynFormLocator.getDynFormManager()
     x = f.getAsDynObject()
     form = dynformManager.createJDynForm(ft)
+    form.setValues(x)
     winManager = ToolsSwingLocator.getWindowManager()
-    form.asJComponent().setPreferredSize(Dimension(400,200))
+    form.asJComponent().setPreferredSize(Dimension(500,400))
     dialog = winManager.createDialog(form.asJComponent(), "Modificar incidencias", None, winManager.BUTTONS_OK_CANCEL)
     dialog.show(winManager.MODE.DIALOG)
     if dialog.getAction() == winManager.BUTTON_OK:
@@ -348,6 +353,8 @@ class ImportPanel(FormPanel):
     self.lblTaskMessage.setVisible(visible)
 
   def message(self, s):
+    if not isinstance(s, basestring):
+      s=str(s)
     self.lblIssuesMessage.setText(s)
     
   def issuesSelectionChanged(self, event):
@@ -359,7 +366,7 @@ class ImportPanel(FormPanel):
     self.btnVerAccidente2.setEnabled(True)
     self.btnModifyIssues.setEnabled(True)
     model = self.tblIssues.getModel()
-    x = model.getValueAt(row,model.getColumnCount()-1)
+    x = model.getValueAt(row,3) #model.getColumnCount()-1)
     self.message(x)
     
   def doFileChanged(self, *args):
@@ -402,7 +409,10 @@ class ImportPanel(FormPanel):
 
   def btnRemoveIssues_click(self, *args):
     self.report.removeAll()
-  
+    self.tblIssues.setModel(self.report.getTableModel())
+    self.message("")
+   
+
   def btnCheckIntegrity_click(self, *args):
     files = self.arena2filePicker.get()
     if files == None:
