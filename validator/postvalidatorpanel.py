@@ -382,10 +382,15 @@ class PostValidatorPanel(FormPanel):
     if not SwingUtilities.isEventDispatchThread():
       SwingUtilities.invokeLater(lambda :self.showValidatorFinishMessage(process))
       return
-    msg = "Total %s incidencias en %s accidentes" % (
-        len(process.getReport()),
-        len(process)
-    )
+    if len(process)==0:
+      msg = "Total %s incidencias" % (
+          len(process.getReport())
+      )
+    else:
+      msg = "Total %s incidencias en %s accidentes" % (
+          len(process.getReport()),
+          len(process)
+      )
     gvsig.logger(msg)
     if not process.getStatus().isAborted() :
       self.issuesMessage(msg)

@@ -29,6 +29,7 @@ def processFeatures(repo, expressionFilter, processFeature, status, edit=False):
   try:
     count = 0
     count_files = 0
+    countAccidentes = 0
     title = status.getTitle()
     accidentesStore = repo.getStore("ARENA2_ACCIDENTES")
     if edit:
@@ -44,6 +45,7 @@ def processFeatures(repo, expressionFilter, processFeature, status, edit=False):
       fsetAccidentes = accidentesStore.getFeatureStore().getFeatureSet()
 
     count = fsetAccidentes.getSize()
+    countAccidentes = count
     # Regla por las tablas principales
     childTables = ("ARENA2_VEHICULOS",
     "ARENA2_CONDUCTORES", 
@@ -125,7 +127,8 @@ def processFeatures(repo, expressionFilter, processFeature, status, edit=False):
       trans.commit()
     status.message(u"Proceso completado")
     status.terminate()
-
+    return countAccidentes
+    
   except java.lang.Throwable, ex:
     logger("Error procesando accidentes.", LOGGER_WARN, ex)
     DataTransaction.rollbackQuietly(trans)
@@ -178,7 +181,7 @@ class PostTransformProcess(Runnable):
 
   def run(self):
     repo = self.workspace.getStoresRepository()
-    processFeatures(repo, self.expressionFilter, self.processFeature, self.status, True)
+    self.__count = processFeatures(repo, self.expressionFilter, self.processFeature, self.status, True)
     for action in self.__actions:
       action(self)
 
@@ -303,7 +306,7 @@ class PostValidatorProcess(Runnable):
    
   def run(self):
     repo = self.workspace.getStoresRepository()
-    processFeatures(repo, self.expressionFilter, self.processFeature, self.status, False)
+    self.__count = processFeatures(repo, self.expressionFilter, self.processFeature, self.status, False)
     for action in self.__actions:
       action(self)
 

@@ -24,10 +24,10 @@
     </at>
     <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
    </super>
-   <at name="id">/home/fdiaz/gvSIG/plugins/org.gvsig.scripting.app.mainplugin/2.6.0/scripts/addons/Arena2Importer/validator/postvalidatorpanel.xml</at>
+   <at name="id">/home/fdiaz/gvSIG/plugins/org.gvsig.scripting.app.mainplugin/2.7.1/scripts/addons/Arena2Importer/validator/postvalidatorpanel.xml</at>
    <at name="path">addons/Arena2Importer/validator/postvalidatorpanel.xml</at>
    <at name="rowspecs">CENTER:2DLU:NONE,CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2PX:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE,FILL:DEFAULT:GROW(1.0),CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE</at>
-   <at name="colspecs">FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:GROW(1.0),FILL:4DLU:NONE</at>
+   <at name="colspecs">FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:MIN(12DLU;DEFAULT):GROW(1.0),FILL:4DLU:NONE</at>
    <at name="components">
     <object classname="java.util.LinkedList">
      <item >
@@ -109,7 +109,7 @@
                       </at>
                       <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
                      </super>
-                     <at name="id">embedded.2147351280</at>
+                     <at name="id">embedded.35357159</at>
                      <at name="rowspecs">CENTER:2DLU:NONE,FILL:DEFAULT:GROW(1.0),CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:4DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE</at>
                      <at name="colspecs">FILL:4DLU:NONE,FILL:MIN(12DLU;DEFAULT):GROW(1.0),FILL:4DLU:NONE</at>
                      <at name="components">
@@ -159,7 +159,7 @@
                                </object>
                               </at>
                               <at name="name">tblIssues</at>
-                              <at name="width">1393</at>
+                              <at name="width">1306</at>
                               <at name="scollBars">
                                <object classname="com.jeta.forms.store.properties.ScrollBarsProperty">
                                 <at name="name">scollBars</at>
@@ -187,7 +187,7 @@
                                 </at>
                                </object>
                               </at>
-                              <at name="height">36</at>
+                              <at name="height">32</at>
                              </object>
                             </at>
                            </object>
@@ -212,7 +212,7 @@
                            </at>
                            <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
                           </super>
-                          <at name="id">embedded.427561694</at>
+                          <at name="id">embedded.1004799409</at>
                           <at name="rowspecs">CENTER:DEFAULT:NONE</at>
                           <at name="colspecs">FILL:MIN(12DLU;DEFAULT):GROW(1.0),FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:NONE</at>
                           <at name="components">
@@ -263,9 +263,9 @@
                                    </at>
                                    <at name="actionCommand">...</at>
                                    <at name="name">btnExportIssues</at>
-                                   <at name="width">79</at>
+                                   <at name="width">87</at>
                                    <at name="text">Exportar...</at>
-                                   <at name="height">22</at>
+                                   <at name="height">24</at>
                                   </object>
                                  </at>
                                 </object>
@@ -318,7 +318,7 @@
                                     </object>
                                    </at>
                                    <at name="name">lblCountIncidents</at>
-                                   <at name="width">913</at>
+                                   <at name="width">826</at>
                                    <at name="fill">
                                     <object classname="com.jeta.forms.store.properties.effects.PaintProperty">
                                      <at name="name">fill</at>
@@ -378,9 +378,9 @@
                                    </at>
                                    <at name="actionCommand">...</at>
                                    <at name="name">btnVerAccidente2</at>
-                                   <at name="width">139</at>
+                                   <at name="width">133</at>
                                    <at name="text">Ver ficha incidencia</at>
-                                   <at name="height">22</at>
+                                   <at name="height">24</at>
                                   </object>
                                  </at>
                                 </object>
@@ -434,9 +434,9 @@
                                    </at>
                                    <at name="actionCommand">Eliminar incidencias</at>
                                    <at name="name">btnRemoveIssues</at>
-                                   <at name="width">140</at>
+                                   <at name="width">135</at>
                                    <at name="text">Eliminar incidencias</at>
-                                   <at name="height">22</at>
+                                   <at name="height">24</at>
                                   </object>
                                  </at>
                                 </object>
@@ -490,9 +490,9 @@
                                    </at>
                                    <at name="actionCommand">Modificar</at>
                                    <at name="name">btnModifyIssues</at>
-                                   <at name="width">71</at>
+                                   <at name="width">82</at>
                                    <at name="text">Modificar</at>
-                                   <at name="height">22</at>
+                                   <at name="height">24</at>
                                   </object>
                                  </at>
                                 </object>
@@ -599,7 +599,7 @@
                            </at>
                            <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
                           </super>
-                          <at name="id">embedded.927222722</at>
+                          <at name="id">embedded.79359362</at>
                           <at name="rowspecs">CENTER:DEFAULT:NONE</at>
                           <at name="colspecs">FILL:DEFAULT:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:GROW(1.0)</at>
                           <at name="components">
@@ -649,14 +649,14 @@
                                     </object>
                                    </at>
                                    <at name="name">lblIssuesMessage</at>
-                                   <at name="width">1338</at>
+                                   <at name="width">1253</at>
                                    <at name="text">Xgfq</at>
                                    <at name="fill">
                                     <object classname="com.jeta.forms.store.properties.effects.PaintProperty">
                                      <at name="name">fill</at>
                                     </object>
                                    </at>
-                                   <at name="height">17</at>
+                                   <at name="height">16</at>
                                   </object>
                                  </at>
                                 </object>
@@ -1010,7 +1010,7 @@
                       </at>
                       <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
                      </super>
-                     <at name="id">embedded.1263663701</at>
+                     <at name="id">embedded.1202045800</at>
                      <at name="rowspecs">CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE,FILL:DEFAULT:GROW(1.0),CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE</at>
                      <at name="colspecs">FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:GROW(1.0),FILL:4DLU:NONE</at>
                      <at name="components">
@@ -1059,7 +1059,7 @@
                                 </at>
                                </object>
                               </at>
-                              <at name="width">126</at>
+                              <at name="width">94</at>
                               <at name="name"/>
                               <at name="text">Transformaciones</at>
                               <at name="fill">
@@ -1067,7 +1067,7 @@
                                 <at name="name">fill</at>
                                </object>
                               </at>
-                              <at name="height">17</at>
+                              <at name="height">16</at>
                              </object>
                             </at>
                            </object>
@@ -1122,7 +1122,7 @@
                               <at name="scrollableTracksViewportHeight">true</at>
                               <at name="scrollableTracksViewportWidth">true</at>
                               <at name="name">lstTransforms</at>
-                              <at name="width">1393</at>
+                              <at name="width">1306</at>
                               <at name="items">
                                <object classname="com.jeta.forms.store.properties.ItemsProperty">
                                 <at name="name">items</at>
@@ -1207,7 +1207,7 @@
                                 </at>
                                </object>
                               </at>
-                              <at name="width">126</at>
+                              <at name="width">94</at>
                               <at name="name"/>
                               <at name="text">Reglas</at>
                               <at name="fill">
@@ -1215,7 +1215,7 @@
                                 <at name="name">fill</at>
                                </object>
                               </at>
-                              <at name="height">17</at>
+                              <at name="height">16</at>
                              </object>
                             </at>
                            </object>
@@ -1270,7 +1270,7 @@
                               <at name="scrollableTracksViewportHeight">true</at>
                               <at name="scrollableTracksViewportWidth">true</at>
                               <at name="name">lstRules</at>
-                              <at name="width">1393</at>
+                              <at name="width">1306</at>
                               <at name="items">
                                <object classname="com.jeta.forms.store.properties.ItemsProperty">
                                 <at name="name">items</at>
@@ -1303,7 +1303,7 @@
                                 </at>
                                </object>
                               </at>
-                              <at name="height">216</at>
+                              <at name="height">247</at>
                              </object>
                             </at>
                            </object>
@@ -1355,7 +1355,7 @@
                                 </at>
                                </object>
                               </at>
-                              <at name="width">126</at>
+                              <at name="width">94</at>
                               <at name="name"/>
                               <at name="text">Postprocesos</at>
                               <at name="fill">
@@ -1363,7 +1363,7 @@
                                 <at name="name">fill</at>
                                </object>
                               </at>
-                              <at name="height">17</at>
+                              <at name="height">16</at>
                              </object>
                             </at>
                            </object>
@@ -1418,7 +1418,7 @@
                               <at name="scrollableTracksViewportHeight">true</at>
                               <at name="scrollableTracksViewportWidth">true</at>
                               <at name="name">lstPostProcesses</at>
-                              <at name="width">1393</at>
+                              <at name="width">1306</at>
                               <at name="items">
                                <object classname="com.jeta.forms.store.properties.ItemsProperty">
                                 <at name="name">items</at>
@@ -1583,9 +1583,9 @@
               </at>
              </object>
             </at>
-            <at name="width">1441</at>
+            <at name="width">1351</at>
             <at name="tabCount">2</at>
-            <at name="height">558</at>
+            <at name="height">576</at>
            </object>
           </at>
          </object>
@@ -1638,13 +1638,13 @@
              </object>
             </at>
             <at name="name">cboWorkspace</at>
-            <at name="width">1332</at>
+            <at name="width">1269</at>
             <at name="items">
              <object classname="com.jeta.forms.store.properties.ItemsProperty">
               <at name="name">items</at>
              </object>
             </at>
-            <at name="height">23</at>
+            <at name="height">22</at>
            </object>
           </at>
          </object>
@@ -1696,7 +1696,7 @@
               </at>
              </object>
             </at>
-            <at name="width">97</at>
+            <at name="width">72</at>
             <at name="name"/>
             <at name="text">Base de datos</at>
             <at name="fill">
@@ -1704,7 +1704,7 @@
               <at name="name">fill</at>
              </object>
             </at>
-            <at name="height">17</at>
+            <at name="height">16</at>
            </object>
           </at>
          </object>
@@ -1756,7 +1756,7 @@
               </at>
              </object>
             </at>
-            <at name="width">97</at>
+            <at name="width">72</at>
             <at name="name"/>
             <at name="text">Filtro</at>
             <at name="fill">
@@ -1764,7 +1764,7 @@
               <at name="name">fill</at>
              </object>
             </at>
-            <at name="height">17</at>
+            <at name="height">16</at>
            </object>
           </at>
          </object>
@@ -1789,7 +1789,7 @@
          </at>
          <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
         </super>
-        <at name="id">embedded.1795871127</at>
+        <at name="id">embedded.537944346</at>
         <at name="rowspecs">CENTER:DEFAULT:NONE,CENTER:2DLU:NONE,CENTER:DEFAULT:NONE</at>
         <at name="colspecs">FILL:DEFAULT:GROW(1.0),FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:9PX:NONE</at>
         <at name="components">
@@ -1811,7 +1811,7 @@
               </at>
               <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
              </super>
-             <at name="id">embedded.1035825315</at>
+             <at name="id">embedded.1459240049</at>
              <at name="rowspecs">CENTER:MAX(12DLU;DEFAULT):NONE,CENTER:MAX(12DLU;DEFAULT):NONE,CENTER:MAX(12DLU;DEFAULT):NONE</at>
              <at name="colspecs">FILL:DEFAULT:GROW(1.0),FILL:DEFAULT:NONE</at>
              <at name="components">
@@ -1861,7 +1861,7 @@
                        </object>
                       </at>
                       <at name="name">lblTaskTitle</at>
-                      <at name="width">1406</at>
+                      <at name="width">1316</at>
                       <at name="fill">
                        <object classname="com.jeta.forms.store.properties.effects.PaintProperty">
                         <at name="name">fill</at>
@@ -1920,7 +1920,7 @@
                        </object>
                       </at>
                       <at name="name">lblTaskMessage</at>
-                      <at name="width">1406</at>
+                      <at name="width">1316</at>
                       <at name="fill">
                        <object classname="com.jeta.forms.store.properties.effects.PaintProperty">
                         <at name="name">fill</at>
@@ -1979,10 +1979,10 @@
                        </object>
                       </at>
                       <at name="name">pgbTaskProgress</at>
-                      <at name="width">1406</at>
+                      <at name="width">1316</at>
                       <at name="percentComplete">0.25</at>
                       <at name="value">25</at>
-                      <at name="height">20</at>
+                      <at name="height">14</at>
                      </object>
                     </at>
                    </object>
@@ -2065,7 +2065,7 @@
                    </at>
                   </object>
                  </at>
-                 <at name="name"></at>
+                 <at name="name"/>
                  <at name="fill">
                   <object classname="com.jeta.forms.store.properties.effects.PaintProperty">
                    <at name="name">fill</at>
@@ -2153,7 +2153,7 @@
               </at>
               <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
              </super>
-             <at name="id">embedded.Y4cd4c1fQ1865a414b2eQI7ffd</at>
+             <at name="id">embedded.2143603547</at>
              <at name="rowspecs">CENTER:DEFAULT:NONE</at>
              <at name="colspecs">FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:NONE</at>
              <at name="components">
@@ -2204,9 +2204,9 @@
                       </at>
                       <at name="actionCommand">Comprobar integridad</at>
                       <at name="name">btnCheckIntegrity</at>
-                      <at name="width">159</at>
+                      <at name="width">151</at>
                       <at name="text">Comprobar integridad</at>
-                      <at name="height">22</at>
+                      <at name="height">24</at>
                      </object>
                     </at>
                    </object>
@@ -2260,9 +2260,9 @@
                       </at>
                       <at name="actionCommand">Importar</at>
                       <at name="name">btnApplyUpdate</at>
-                      <at name="width">147</at>
+                      <at name="width">137</at>
                       <at name="text">Aplicar correcciones</at>
-                      <at name="height">22</at>
+                      <at name="height">24</at>
                      </object>
                     </at>
                    </object>
@@ -2316,9 +2316,9 @@
                       </at>
                       <at name="actionCommand">Importar</at>
                       <at name="name">btnApplyTransform</at>
-                      <at name="width">179</at>
+                      <at name="width">163</at>
                       <at name="text">Aplicar transformaciones</at>
-                      <at name="height">22</at>
+                      <at name="height">24</at>
                      </object>
                     </at>
                    </object>
@@ -2372,9 +2372,9 @@
                       </at>
                       <at name="actionCommand">Importar</at>
                       <at name="name">btnPostProcess</at>
-                      <at name="width">162</at>
+                      <at name="width">147</at>
                       <at name="text">Ejecutar postprocesos</at>
-                      <at name="height">22</at>
+                      <at name="height">24</at>
                      </object>
                     </at>
                    </object>
@@ -2428,9 +2428,9 @@
                       </at>
                       <at name="actionCommand">Cerrar</at>
                       <at name="name">btnClose</at>
-                      <at name="width">51</at>
+                      <at name="width">66</at>
                       <at name="text">Cerrar</at>
-                      <at name="height">22</at>
+                      <at name="height">24</at>
                      </object>
                     </at>
                    </object>
@@ -2455,7 +2455,7 @@
                    </at>
                   </object>
                  </at>
-                 <at name="name"></at>
+                 <at name="name"/>
                  <at name="fill">
                   <object classname="com.jeta.forms.store.properties.effects.PaintProperty">
                    <at name="name">fill</at>
@@ -2466,6 +2466,26 @@
                    <at name="name">scollBars</at>
                    <at name="verticalpolicy">21</at>
                    <at name="horizontalpolicy">31</at>
+                   <at name="border">
+                    <object classname="com.jeta.forms.store.properties.CompoundBorderProperty">
+                     <super classname="com.jeta.forms.store.properties.BorderProperty">
+                      <at name="name">border</at>
+                     </super>
+                     <at name="borders">
+                      <object classname="java.util.LinkedList">
+                       <item >
+                        <at name="value">
+                         <object classname="com.jeta.forms.store.properties.DefaultBorderProperty">
+                          <super classname="com.jeta.forms.store.properties.BorderProperty">
+                           <at name="name">border</at>
+                          </super>
+                         </object>
+                        </at>
+                       </item>
+                      </object>
+                     </at>
+                    </object>
+                   </at>
                   </object>
                  </at>
                 </object>
@@ -2605,7 +2625,7 @@
          </at>
          <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
         </super>
-        <at name="id">embedded.543750137</at>
+        <at name="id">embedded.1637854134</at>
         <at name="rowspecs">FILL:PREF:GROW(1.0)</at>
         <at name="colspecs">FILL:DEFAULT:GROW(1.0),FILL:5PX:NONE,FILL:32PX:NONE</at>
         <at name="components">
@@ -2655,8 +2675,8 @@
                   </object>
                  </at>
                  <at name="name">txtFilter</at>
-                 <at name="width">1290</at>
-                 <at name="height">22</at>
+                 <at name="width">1227</at>
+                 <at name="height">24</at>
                 </object>
                </at>
               </object>
@@ -2712,7 +2732,7 @@
                  <at name="name">btnFilter</at>
                  <at name="width">28</at>
                  <at name="text">...</at>
-                 <at name="height">22</at>
+                 <at name="height">24</at>
                 </object>
                </at>
               </object>
@@ -2737,7 +2757,7 @@
               </at>
              </object>
             </at>
-            <at name="name"></at>
+            <at name="name"/>
             <at name="fill">
              <object classname="com.jeta.forms.store.properties.effects.PaintProperty">
               <at name="name">fill</at>
