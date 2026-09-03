@@ -3,7 +3,7 @@
 import gvsig
 
 import sys
-from gvsig import logger, LOGGER_WARN, LOGGER_ERROR
+from gvsig import logger, LOGGER_WARN, LOGGER_INFO, LOGGER_ERROR
 
 from collections import OrderedDict
 
@@ -232,12 +232,15 @@ class ImportManager(object):
     from org.gvsig.fmap.dal import DALLocator
     
     params = getOpenStoreParametersOfDictionary(dictName)
+    logger("Load ARENA2 dictionay from %s"%params.getFile(), LOGGER_INFO)
     dataManager = DALLocator.getDataManager()
     store = dataManager.openStore(params.getProviderName(), params)
     valores = OrderedDict()
     valores[None]=""
-    for f in store.getFeatureSet():
+    fset = store.getFeatureSet()
+    for f in fset:
       valores[f["ID"]]="%2d - %s"%(f["ID"],f["DESCRIPCION"])
+    DisposeUtils.disposeQuietly(fset)
     DisposeUtils.disposeQuietly(store)
     return valores
 
