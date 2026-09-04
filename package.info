@@ -1,11 +1,11 @@
 #
-#Fri Sep 04 13:46:00 CEST 2026
+#Fri Sep 04 13:50:19 CEST 2026
 owner=gvSIG Association
 code=Arena2Importer
 java-version=j1_7
 official=true
 type=Script
-version=1.0.0-19
+version=1.0.0-20
 state=testing
 operating-system=all
 dependencies=
@@ -16,6 +16,6 @@ model-version=1.0.1
 categories=
 description=Herramientas para crear y mantener una BBDD de accidentes a partir de los ficheros XML ARENA2 de la DGT
 owner-url=
-buildNumber=19
+buildNumber=20
 gvSIG-version=2.7.1
 name=Tools\: Importador XML ARENA2 a BBDD
