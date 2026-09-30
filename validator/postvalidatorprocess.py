@@ -181,6 +181,8 @@ class PostTransformProcess(Runnable):
 
   def run(self):
     repo = self.workspace.getStoresRepository()
+    for transform in self.transforms:
+      transform.setSourceRepository(repo)
     self.__count = processFeatures(repo, self.expressionFilter, self.processFeature, self.status, True)
     for action in self.__actions:
       action(self)
@@ -261,7 +263,9 @@ class PostUpdateProcess(Runnable):
       self.status.abort()
     finally:
       DisposeUtils.dispose(trans)
-
+      
+    for action in self.__actions:
+      action(self)
 
       
 class PostValidatorProcess(Runnable):

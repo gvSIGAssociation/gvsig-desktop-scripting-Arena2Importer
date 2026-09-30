@@ -21,6 +21,8 @@ from javax.swing import JLabel, JComboBox
 from javax.swing.table import TableCellEditor, DefaultTableCellRenderer
 from org.gvsig.tools.swing.api import ToolsSwingLocator
 
+from javax.swing import SwingUtilities
+
 def trace(msg):
   #print "REPORT:", msg
   pass
@@ -91,8 +93,14 @@ class Report(AbstractTableModel):
     
   def setEnabledEvents(self, enable):
     self.__eventsEnableds = enable
-    
+    if enable:
+        self.__delayfireTableDataChanged()
+            
   def __fireDelayedsEvents(self, *args):
+    self.__timer = None
+    if not SwingUtilities.isEventDispatchThread():
+      SwingUtilities.invokeLater(lambda :self.__fireDelayedsEvents(*args))
+      return
     if not self.__eventsEnableds:
       return
     if self.__issues_list != None:
@@ -139,11 +147,19 @@ class Report(AbstractTableModel):
     return self.__issues
 
   def removeAll(self):
+    old = self.__issues
     self.__issues = self.createH2Store()
     self.__lastSize = None
     self.__lastFeature = None
     self.__lastFeatureIndex = None
-    self.__delayfireTableDataChanged()
+
+    SwingUtilities.invokeLater(lambda: self.fireTableStructureChanged())
+
+    try:
+        if old is not None:
+            old.dispose()
+    except:
+        pass
   
   def createH2Store(self):
     foldersManager = ToolsLocator.getFoldersManager()

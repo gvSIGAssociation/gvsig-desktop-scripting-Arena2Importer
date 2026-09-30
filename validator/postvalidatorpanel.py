@@ -337,6 +337,12 @@ class PostValidatorPanel(FormPanel):
 
   def btnRemoveIssues_click(self, *args):
     self.report.removeAll()
+    self.issuesMessage("")
+    self.tblIssues.revalidate()
+    self.tblIssues.repaint()
+    self.tblIssues.getParent().repaint()
+    self.tblIssues.getTopLevelAncestor().repaint()
+    
   
   def btnCheckIntegrity_click(self, *args):
     
