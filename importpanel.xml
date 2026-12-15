@@ -24,7 +24,7 @@
     </at>
     <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
    </super>
-   <at name="id">/home/fdiaz/gvSIG/plugins/org.gvsig.scripting.app.mainplugin/2.7.1/scripts/addons/Arena2Importer/importpanel.xml</at>
+   <at name="id">/home/fdiaz/projects/Portables_para_SIGCAR/lin/tmp/gvSIG-desktop-2.7.1-5110-testing-lin-x86_64-GVA_261026a/preferences/gvSIG/plugins/org.gvsig.scripting.app.mainplugin/2.7.1/scripts/addons/Arena2Importer/importpanel.xml</at>
    <at name="path">addons/Arena2Importer/importpanel.xml</at>
    <at name="rowspecs">CENTER:DEFAULT:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE,FILL:DEFAULT:GROW(1.0),CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:DEFAULT:NONE</at>
    <at name="colspecs">FILL:DEFAULT:NONE,FILL:DEFAULT:NONE,FILL:DEFAULT:NONE,FILL:MIN(12DLU;DEFAULT):GROW(1.0),FILL:DEFAULT:NONE,FILL:DEFAULT:NONE,FILL:DEFAULT:NONE</at>
@@ -109,7 +109,7 @@
                       </at>
                       <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
                      </super>
-                     <at name="id">embedded.182673416</at>
+                     <at name="id">embedded.739730066</at>
                      <at name="rowspecs">CENTER:2DLU:NONE,FILL:DEFAULT:GROW(1.0),CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:4DLU:NONE,CENTER:DEFAULT:NONE,CENTER:DEFAULT:NONE,CENTER:DEFAULT:NONE</at>
                      <at name="colspecs">FILL:4DLU:NONE,FILL:MIN(12DLU;DEFAULT):GROW(1.0),FILL:4DLU:NONE</at>
                      <at name="components">
@@ -159,7 +159,7 @@
                                </object>
                               </at>
                               <at name="name">tblIssues</at>
-                              <at name="width">1526</at>
+                              <at name="width">1229</at>
                               <at name="scollBars">
                                <object classname="com.jeta.forms.store.properties.ScrollBarsProperty">
                                 <at name="name">scollBars</at>
@@ -212,7 +212,7 @@
                            </at>
                            <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
                           </super>
-                          <at name="id">embedded.314289767</at>
+                          <at name="id">embedded.1451657186</at>
                           <at name="rowspecs">CENTER:DEFAULT:NONE</at>
                           <at name="colspecs">FILL:MIN(12DLU;DEFAULT):GROW(1.0),FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:NONE</at>
                           <at name="components">
@@ -318,7 +318,7 @@
                                     </object>
                                    </at>
                                    <at name="name">lblCountIncidents</at>
-                                   <at name="width">1046</at>
+                                   <at name="width">752</at>
                                    <at name="fill">
                                     <object classname="com.jeta.forms.store.properties.effects.PaintProperty">
                                      <at name="name">fill</at>
@@ -378,8 +378,8 @@
                                    </at>
                                    <at name="actionCommand">...</at>
                                    <at name="name">btnVerAccidente2</at>
-                                   <at name="width">133</at>
-                                   <at name="text">Ver ficha incidencia</at>
+                                   <at name="width">130</at>
+                                   <at name="text">Ver ficha accidente</at>
                                    <at name="height">24</at>
                                   </object>
                                  </at>
@@ -599,7 +599,7 @@
                            </at>
                            <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
                           </super>
-                          <at name="id">embedded.675646128</at>
+                          <at name="id">embedded.2020115739</at>
                           <at name="rowspecs">CENTER:DEFAULT:NONE</at>
                           <at name="colspecs">FILL:DEFAULT:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:GROW(1.0)</at>
                           <at name="components">
@@ -649,7 +649,7 @@
                                     </object>
                                    </at>
                                    <at name="name">lblIssuesMessage</at>
-                                   <at name="width">1473</at>
+                                   <at name="width">1176</at>
                                    <at name="text">Xgfq</at>
                                    <at name="fill">
                                     <object classname="com.jeta.forms.store.properties.effects.PaintProperty">
@@ -1013,7 +1013,7 @@
                       </at>
                       <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
                      </super>
-                     <at name="id">embedded.1471319912</at>
+                     <at name="id">embedded.834960804</at>
                      <at name="rowspecs">CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE,FILL:DEFAULT:GROW(0.3),CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE,FILL:DEFAULT:GROW(0.7),CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE</at>
                      <at name="colspecs">FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:GROW(1.0),FILL:4DLU:NONE</at>
                      <at name="components">
@@ -1125,7 +1125,7 @@
                               <at name="scrollableTracksViewportHeight">true</at>
                               <at name="scrollableTracksViewportWidth">true</at>
                               <at name="name">lstTransforms</at>
-                              <at name="width">1526</at>
+                              <at name="width">1229</at>
                               <at name="items">
                                <object classname="com.jeta.forms.store.properties.ItemsProperty">
                                 <at name="name">items</at>
@@ -1158,7 +1158,7 @@
                                 </at>
                                </object>
                               </at>
-                              <at name="height">125</at>
+                              <at name="height">78</at>
                              </object>
                             </at>
                            </object>
@@ -1210,8 +1210,8 @@
                                 </at>
                                </object>
                               </at>
-                              <at name="name"></at>
                               <at name="width">94</at>
+                              <at name="name"/>
                               <at name="text">Reglas</at>
                               <at name="fill">
                                <object classname="com.jeta.forms.store.properties.effects.PaintProperty">
@@ -1273,7 +1273,7 @@
                               <at name="scrollableTracksViewportHeight">true</at>
                               <at name="scrollableTracksViewportWidth">true</at>
                               <at name="name">lstRules</at>
-                              <at name="width">1526</at>
+                              <at name="width">1229</at>
                               <at name="items">
                                <object classname="com.jeta.forms.store.properties.ItemsProperty">
                                 <at name="name">items</at>
@@ -1306,7 +1306,7 @@
                                 </at>
                                </object>
                               </at>
-                              <at name="height">186</at>
+                              <at name="height">78</at>
                              </object>
                             </at>
                            </object>
@@ -1421,7 +1421,7 @@
                               <at name="scrollableTracksViewportHeight">true</at>
                               <at name="scrollableTracksViewportWidth">true</at>
                               <at name="name">lstPostProcesses</at>
-                              <at name="width">1526</at>
+                              <at name="width">1229</at>
                               <at name="items">
                                <object classname="com.jeta.forms.store.properties.ItemsProperty">
                                 <at name="name">items</at>
@@ -1586,9 +1586,9 @@
               </at>
              </object>
             </at>
-            <at name="width">1571</at>
+            <at name="width">1274</at>
             <at name="tabCount">2</at>
-            <at name="height">562</at>
+            <at name="height">407</at>
            </object>
           </at>
          </object>
@@ -1701,7 +1701,7 @@
              </object>
             </at>
             <at name="name">cboWorkspace</at>
-            <at name="width">1479</at>
+            <at name="width">1182</at>
             <at name="items">
              <object classname="com.jeta.forms.store.properties.ItemsProperty">
               <at name="name">items</at>
@@ -1759,8 +1759,8 @@
               </at>
              </object>
             </at>
-            <at name="name"></at>
             <at name="width">40</at>
+            <at name="name"/>
             <at name="text">Origen</at>
             <at name="fill">
              <object classname="com.jeta.forms.store.properties.effects.PaintProperty">
@@ -1792,7 +1792,7 @@
          </at>
          <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
         </super>
-        <at name="id">embedded.2056813726</at>
+        <at name="id">embedded.15730660</at>
         <at name="rowspecs">CENTER:DEFAULT:NONE</at>
         <at name="colspecs">FILL:DEFAULT:GROW(1.0),FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:NONE,FILL:4DLU:NONE,FILL:DEFAULT:NONE</at>
         <at name="components">
@@ -1982,7 +1982,7 @@
               </at>
               <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
              </super>
-             <at name="id">embedded.2140634494</at>
+             <at name="id">embedded.1013597469</at>
              <at name="rowspecs">CENTER:MAX(12DLU;DEFAULT):NONE,CENTER:MAX(12DLU;DEFAULT):NONE,CENTER:MAX(12DLU;DEFAULT):NONE</at>
              <at name="colspecs">FILL:MIN(12DLU;DEFAULT):GROW(1.0)</at>
              <at name="components">
@@ -2032,7 +2032,7 @@
                        </object>
                       </at>
                       <at name="name">lblTaskTitle</at>
-                      <at name="width">1234</at>
+                      <at name="width">937</at>
                       <at name="fill">
                        <object classname="com.jeta.forms.store.properties.effects.PaintProperty">
                         <at name="name">fill</at>
@@ -2091,7 +2091,7 @@
                        </object>
                       </at>
                       <at name="name">lblTaskMessage</at>
-                      <at name="width">1234</at>
+                      <at name="width">937</at>
                       <at name="fill">
                        <object classname="com.jeta.forms.store.properties.effects.PaintProperty">
                         <at name="name">fill</at>
@@ -2150,7 +2150,7 @@
                        </object>
                       </at>
                       <at name="name">pgbTaskProgress</at>
-                      <at name="width">1234</at>
+                      <at name="width">937</at>
                       <at name="percentComplete">0.25</at>
                       <at name="value">25</at>
                       <at name="height">14</at>
@@ -2348,7 +2348,7 @@
          </at>
          <at name="componentclass">com.jeta.forms.gui.form.FormComponent</at>
         </super>
-        <at name="id">embedded.1034003405</at>
+        <at name="id">embedded.170330699</at>
         <at name="rowspecs">CENTER:DEFAULT:NONE,CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,CENTER:2DLU:NONE,CENTER:DEFAULT:NONE,FILL:DEFAULT:GROW(1.0)</at>
         <at name="colspecs">FILL:DEFAULT:GROW(1.0),FILL:4DLU:NONE,FILL:DEFAULT:NONE</at>
         <at name="components">
@@ -2400,7 +2400,7 @@
                  <at name="scrollableTracksViewportHeight">true</at>
                  <at name="scrollableTracksViewportWidth">true</at>
                  <at name="name">lstArena2Files</at>
-                 <at name="width">1347</at>
+                 <at name="width">1050</at>
                  <at name="items">
                   <object classname="com.jeta.forms.store.properties.ItemsProperty">
                    <at name="name">items</at>

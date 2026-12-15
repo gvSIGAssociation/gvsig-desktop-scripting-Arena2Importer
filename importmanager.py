@@ -17,9 +17,10 @@ from org.gvsig.tools.swing.api import ToolsSwingLocator
 from org.gvsig.tools.dynobject import  DynObjectValueItem
 
 class ReportAttribute(object):
-  def __init__(self, name, javatype, size=None, label=None, isEditable=False, availableValues=None, cellEditor=None, group = None):
+  def __init__(self, name, javatype, dataProfile=None, size=None, label=None, isEditable=False, availableValues=None, cellEditor=None, group = None):
     self.__name = name
     self.__javatype = javatype
+    self.__dataProfile = dataProfile
     self.__size = size
     self.__label = label
     self.__isEditable = isEditable
@@ -40,6 +41,9 @@ class ReportAttribute(object):
 
   def getTypeName(self):
     return self.__javatype.getSimpleName()
+
+  def getDataProfileName(self):
+    return self.__dataProfile
 
   def getSize(self):
     return self.__size
@@ -115,7 +119,7 @@ class ImportManager(object):
   def addRuleErrorCode(self, errcode, description ):
     self.__ruleErrorCodes[errcode] = description
 
-  def addReportAttribute(self, name, javatype, size=None, label=None, isEditable=False, availableValues=None, cellEditor=None, group=None):
+  def addReportAttribute(self, name, javatype, dataProfile=None, size=None, label=None, isEditable=False, availableValues=None, cellEditor=None, group=None):
     if isinstance(availableValues, basestring):
       availableValues = self.getAvailableValuesOfDictionary(availableValues)
     if self.__reportAttributes.has_key(name):
@@ -127,7 +131,7 @@ class ImportManager(object):
       if not desc.isEditable():
         desc.setEditable(isEditable)
     else:
-      desc = ReportAttribute(name, javatype, size=size, label=label, availableValues=availableValues, cellEditor=cellEditor, isEditable=isEditable, group=group)
+      desc = ReportAttribute(name, javatype, dataProfile=dataProfile, size=size, label=label, availableValues=availableValues, cellEditor=cellEditor, isEditable=isEditable, group=group)
       self.__reportAttributes[name] = desc
 
   def getReportAttributes(self):
@@ -142,10 +146,11 @@ class ImportManager(object):
   def getRuleFactories(self):
     return self.__ruleFactories
 
-  def getRules(self, **args):
+  def getRules(self, mode, **args):
     rules = list()
     for factory in self.__ruleFactories:
       rule = factory.create(**args)
+      rule.setMode(mode)
       rule.restart()
       rules.append(rule)
     return rules
@@ -218,9 +223,9 @@ class ImportManager(object):
     status = taskManager.createDefaultSimpleTaskStatus(title)
     return status
 
-  def createReport(self):
+  def createReport(self, checkLabel="Importar"):
     from addons.Arena2Importer.integrity.report import Report
-    report = Report(self)
+    report = Report(self, checkLabel=checkLabel)
     return report
 
   def createPostProcessProcess(self, workspace, names, expressionFilter, status):

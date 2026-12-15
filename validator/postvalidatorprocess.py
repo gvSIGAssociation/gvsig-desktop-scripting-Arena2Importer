@@ -22,6 +22,7 @@ from org.gvsig.tools import ToolsLocator
 from org.gvsig.expressionevaluator import ExpressionEvaluatorLocator, ExpressionUtils, ExpressionBuilder
 
 from addons.Arena2Importer.Arena2ImportLocator import getArena2ImportManager
+from addons.Arena2Importer.integrity.rule import RULE_MODE_VALIDATOR
 
 def processFeatures(repo, expressionFilter, processFeature, status, edit=False):
   mainTable = "ARENA2_ACCIDENTES"
@@ -279,7 +280,7 @@ class PostValidatorProcess(Runnable):
     self.expressionFilter = expressionFilter
     self.report = report
     if rules == None:
-      self.rules = self.importManager.getRules(workspace=self.workspace)
+      self.rules = self.importManager.getRules(RULE_MODE_VALIDATOR, workspace=self.workspace)
     else:
       self.rules = rules
     self.__count = 0

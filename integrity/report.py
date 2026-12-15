@@ -40,6 +40,7 @@ class DropDownCellEditor(AbstractCellEditor,TableCellEditor):
 
   def getTableCellEditorComponent(self, table, value, isSelected, rowIndex, vColIndex):
     self.__lastValue = value
+    self.__component.setSelectedIndex(-1)   # sin seleccion si el valor no esta en la lista
     for n in xrange(len(self.__availableValues)):
       if value == self.__availableValues[n].getValue():
         self.__component.setSelectedIndex(n)
@@ -51,7 +52,7 @@ class DropDownCellEditor(AbstractCellEditor,TableCellEditor):
       return self.__lastValue
     n = self.__component.getSelectedItem()
     if n == None :
-      return
+      return self.__lastValue                 # sin seleccion: se conserva el valor de la fila
     return n.getValue()
 
 class ShowLabelCellRenderer(DefaultTableCellRenderer):
@@ -69,14 +70,15 @@ class ShowLabelCellRenderer(DefaultTableCellRenderer):
 
 class Report(AbstractTableModel):
 
-  def __init__(self, importManager):
+  def __init__(self, importManager, checkLabel="Importar"):
     self.__dataManager = DALLocator.getDataManager()
     self.__importManager = importManager
     self.__ftype = None
     self.__columnNames = list()
     self.__issues_list = None    
+    self.__currentSource = None
     #self.__issues = self.createMemoryStore()
-    self.__issues = self.createH2Store()
+    self.__issues = self.createH2Store(checkLabel=checkLabel)
     for attr in self.__ftype:
       if not attr.isHidden():
         self.__columnNames.append(attr.getName())
@@ -86,6 +88,14 @@ class Report(AbstractTableModel):
     self.__lastFeature = None
     self.__lastFeatureIndex = None
     self.__updateUI = True
+
+  def setCurrentSource(self, pathname):
+    # Fichero XML que se esta procesando. Las incidencias que se
+    # añadan a partir de ahora guardaran esta ruta en SOURCE_FILE.
+    self.__currentSource = pathname
+
+  def getCurrentSource(self):
+    return self.__currentSource
 
   def setEnableUpdateUI(self, enable):
     self.__updateUI = enable
@@ -161,7 +171,7 @@ class Report(AbstractTableModel):
     except:
         pass
   
-  def createH2Store(self):
+  def createH2Store(self, checkLabel="Importar"):
     foldersManager = ToolsLocator.getFoldersManager()
     f = foldersManager.getUniqueTemporaryFile("arena2_import.db").getAbsolutePath()
     pathnamedb = f[:-3]
@@ -176,13 +186,14 @@ class Report(AbstractTableModel):
     eft.setHasOID(False)
     eft.getTags().set("dynform.layoutmode", "separators")
     eft.add("ID", 'STRING', 40).setHidden(True).setIsPrimaryKey(True)
-    eft.add("SELECTED", "BOOLEAN").setLabel("Importar").getTags().set("editable",True)
+    eft.add("SELECTED", "BOOLEAN").setLabel(checkLabel).getTags().set("editable",True)
     eft.add("ID_ACCIDENTE", "STRING", 20).setLabel("Cod.accidente").getTags().set("editable",False)
     eft.get("ID_ACCIDENTE").setIsIndexed(True)
     eft.get("ID_ACCIDENTE").setAllowIndexDuplicateds(True)
     eft.add("ERRCODE", "INTEGER").setAvailableValues(self.__buildAvailableValues()).setLabel("Cod.error").getTags().set("editable",False)
     eft.add("DESCRIPTION", "STRING", 1000).setLabel("Descripcion").getTags().set("editable",False)
     eft.add("FIXERID", "STRING", 45).setHidden(True).setLabel("FixerID").getTags().set("editable",False)
+    eft.add("SOURCE_FILE", "STRING", 1024).setHidden(True).setLabel("Fichero origen").getTags().set("editable",False)
     for attr in self.__importManager.getReportAttributes():
       if attr.getSize() == None:
         desc = eft.add(attr.getName(), attr.getTypeName())
@@ -193,7 +204,8 @@ class Report(AbstractTableModel):
       desc.setLabel(attr.getLabel())
       desc.setGroup(attr.getGroup())
       #trace("Create ISSUES store: %s, size=%s, label=%r, editable=%s, values=%s" % (attr.getName(), attr.getSize(), attr.getLabel(), attr.isEditable(), attr.getAvailableValues()))
-    
+      desc.setDataProfileName(attr.getDataProfileName())
+
     serverExplorer.add("H2Spatial",storeparams,False)
     store = dataManager.openStore("H2Spatial", serverExplorer.get("issues"))
     self.__ftype = store.getDefaultFeatureType()
@@ -215,6 +227,7 @@ class Report(AbstractTableModel):
     eft.add("ERRCODE", "INTEGER").setAvailableValues(self.__buildAvailableValues()).setLabel("Cod.error").getTags().set("editable",False)
     eft.add("DESCRIPTION", "STRING", 1000).setLabel("Descripcion").getTags().set("editable",False)
     eft.add("FIXERID", "STRING", 45).setHidden(True).setLabel("FixerID").getTags().set("editable",False)
+    eft.add("SOURCE_FILE", "STRING", 1024).setHidden(True).setLabel("Fichero origen").getTags().set("editable",False)
     for attr in self.__importManager.getReportAttributes():
       if attr.getSize() == None:
         desc = eft.add(attr.getName(), attr.getTypeName())
@@ -253,12 +266,15 @@ class Report(AbstractTableModel):
     issue.set("ERRCODE",errcode)
     issue.set("DESCRIPTION",description)
     issue.set("FIXERID",fixerId)
+    issue.set("SOURCE_FILE",self.__currentSource)
     for name,value in args.iteritems():
       issue.set(name,value)
     self.__issues.insert(issue)
     self.__issues.finishEditing()
     if self.__lastSize != None:
       self.__lastSize += 1
+    self.__lastFeature = None
+    self.__lastFeatureIndex = None
     self.__delayfireTableDataChanged()
     return issue
 
@@ -269,8 +285,12 @@ class Report(AbstractTableModel):
     self.__issues.update(issue)
     self.__issues.finishEditing()
 
-    if self.__lastFeature != None and not(self.__lastFeature.getReference().equals(issue.getReference())):
+    if self.__lastFeature != None and (self.__lastFeature.getReference().equals(issue.getReference())):
       self.__lastFeature = issue
+    else:
+      self.__lastFeature = None
+      self.__lastFeatureIndex = None
+
     self.__delayfireTableDataChanged()
     return issue
 
@@ -280,6 +300,8 @@ class Report(AbstractTableModel):
     self.__issues.finishEditing()
     if self.__lastSize != None:
       self.__lastSize += issues_fset.size64()
+    self.__lastFeature = None
+    self.__lastFeatureIndex = None
     self.__delayfireTableDataChanged()
     
   def getIssuesAsList(self):
@@ -308,8 +330,9 @@ class Report(AbstractTableModel):
     self.__issues.edit()
     self.__issues.update(issue)
     self.__issues.finishEditing()
-    if self.__lastFeature != None and not(self.__lastFeature.getReference().equals(issue.getReference())):
-      self.__lastFeature = issue
+    #if self.__lastFeature != None and not(self.__lastFeature.getReference().equals(issue.getReference())):
+    self.__lastFeature = issue
+    self.__lastFeatureIndex = row
 
   def refresh(self):
     self.__delayfireTableDataChanged()
@@ -342,6 +365,12 @@ class Report(AbstractTableModel):
   def getAccidenteId(self, row):
     issue = self.getIssue(row)
     return issue.get("ID_ACCIDENTE")
+
+  def getSourceFile(self, row):
+    issue = self.getIssue(row)
+    if issue == None:
+      return None
+    return issue.get("SOURCE_FILE")
     
   def setSelectedAll(self, value):
     self.__issues.edit()
@@ -352,6 +381,8 @@ class Report(AbstractTableModel):
       editable.set("SELECTED", value)
       fset.update(editable)
     self.__issues.finishEditing()
+    self.__lastFeature = None
+    self.__lastFeatureIndex = None
     self.__delayfireTableDataChanged()
       
   def setSelected(self, row, value):

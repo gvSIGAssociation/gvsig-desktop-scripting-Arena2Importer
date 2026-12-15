@@ -20,6 +20,7 @@ from org.gvsig.fmap.dal.feature import FeatureStore
 from org.gvsig.tools.dispose import DisposeUtils
 
 from addons.Arena2Importer.Arena2ImportLocator import getArena2ImportManager
+from addons.Arena2Importer.integrity.rule import RULE_MODE_IMPORTER
 
 class ImportProcess(Runnable):
   def __init__(self, importManager, files, workspace, report, status=None, transforms=None, deleteChildrensAlways = True, postprocess = None):
@@ -347,7 +348,7 @@ class ValidatorProcess(Runnable):
     self.files = files
     self.report = report
     if rules == None:
-      self.rules = self.importManager.getRules(workspace=self.workspace)
+      self.rules = self.importManager.getRules(RULE_MODE_IMPORTER, workspace=self.workspace)
     else:
       self.rules = rules
     self.__count = 0
@@ -402,6 +403,8 @@ class ValidatorProcess(Runnable):
         if self.input_store == None:
           self.status.abort()
           return
+        # Las incidencias de este fichero guardan su ruta (SOURCE_FILE)
+        self.report.setCurrentSource(os.path.abspath(fname))
         # TODO
         #Si el featureType tiene tags de errores de valores no encontrados
         # 
@@ -468,7 +471,7 @@ class ValidatorProcess(Runnable):
       logger("Error validando accidentes. " + str(ex), gvsig.LOGGER_WARN, ex)
       self.status.message("Error validando accidentes (%s)" % fname )
     finally:
-      pass
+      self.report.setCurrentSource(None)
 
 
 from java.io import File

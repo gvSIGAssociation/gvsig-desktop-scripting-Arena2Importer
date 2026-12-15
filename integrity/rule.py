@@ -2,10 +2,14 @@
 
 import gvsig
 
+RULE_MODE_IMPORTER = 0
+RULE_MODE_VALIDATOR = 1
+
 class Rule(object):
   def __init__(self, factory):
     self.__factory = factory
     self.__actions = list()
+    self.__mode = RULE_MODE_IMPORTER
 
   def execute(self, report, feature):
     pass
@@ -28,6 +32,11 @@ class Rule(object):
   def restart(self):
     pass
 
+  def setMode(self, mode):
+    self.__mode = mode
+
+  def getMode(self):
+    return self.__mode
 
 class RuleFactory(object):
   def __init__(self, id):

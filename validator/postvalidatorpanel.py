@@ -40,6 +40,7 @@ from org.gvsig.expressionevaluator.swing import ExpressionEvaluatorSwingLocator
 from org.gvsig.fmap.dal.swing import DALSwingLocator
 
 from org.gvsig.tools.swing.api import ToolsSwingUtils
+from addons.Arena2Importer.integrity.rule import RULE_MODE_VALIDATOR
 
 class ShowFormFromIssueActionContext(AbstractDALActionContext):
   def __init__(self, panel):
@@ -47,7 +48,7 @@ class ShowFormFromIssueActionContext(AbstractDALActionContext):
     self.panel = panel
 
   def getStore(self):
-    return self.panel.report.getStore()
+    return self.panel.currentRepository.getStore("ARENA2_ACCIDENTES")
     
   def getSelectedsCount(self):
     table = self.panel.tblIssues
@@ -79,10 +80,11 @@ class PostValidatorPanel(FormPanel):
     self.taskStatusController = None
     self.currentFile = None
     self.process = None
-    self.report = self.importManager.createReport()
+    self.report = self.importManager.createReport(checkLabel="Aplicar")
     self.cltTransforms = None
     self.cltRules = None
     self.filterPicker = None
+    self.currentRepository = None
     self.initComponents()
 
   def getSelectedWorkspace(self):
@@ -92,7 +94,6 @@ class PostValidatorPanel(FormPanel):
     return selectedItem.getValue()
     
   def initComponents(self):
-    i18n = ToolsLocator.getI18nManager()
     toolsSwingManager = ToolsSwingLocator.getToolsSwingManager()
     dataManager = DALLocator.getDataManager()
     dataSwingManager = DALSwingLocator.getSwingManager()
@@ -116,6 +117,7 @@ class PostValidatorPanel(FormPanel):
     self.btnApplyTransform.setEnabled(False)
     self.btnCheckIntegrity.setEnabled(False)
     self.setVisibleTaskStatus(False)
+    self.currentRepository = workspace.getStoresRepository()
 
     dataSwingManager.setStoreAction(self.btnVerAccidente2, "ShowForm", True, ShowFormFromIssueActionContext(self))
     dataSwingManager.setStoreAction(self.btnExportIssues, "Export", True, ExportFromIssueActionContext(self))
@@ -208,6 +210,10 @@ class PostValidatorPanel(FormPanel):
     self.doSelectImport(False)
 
   def doSelectImport(self, select):
+    if self.tblIssues.isEditing():
+      editor = self.tblIssues.getCellEditor()
+      if not editor.stopCellEditing():
+        editor.cancelCellEditing()
     report = self.report
     selectionModel = self.tblIssues.getSelectionModel()
     if selectionModel.isSelectionEmpty():
@@ -221,24 +227,56 @@ class PostValidatorPanel(FormPanel):
           report.setSelected(row, select)
   
   def btnModifyIssues_click(self, *args):
+    if self.tblIssues.isEditing():
+      editor = self.tblIssues.getCellEditor()
+      if not editor.stopCellEditing():
+        editor.cancelCellEditing()
     selectionModel = self.tblIssues.getSelectionModel()
     if selectionModel.isSelectionEmpty():
       return
     report = self.report
     store = report.getStore()
-    ft = store.getDefaultFeatureType().getCopy()
+    ft = store.getDefaultFeatureType()
+    """
+    ft = ft_origin.getCopy()
+
     for attr in ft:
-      isHidden = not attr.getTags().getBoolean("editable",False)
-      attr.setHidden(isHidden)
-    if selectionModel.getMinSelectionIndex() == selectionModel.getMaxSelectionIndex():
-      row = self.tblIssues.convertRowIndexToModel(selectionModel.getMinSelectionIndex())
-      issue = report.getIssue(row)
-      f = store.createNewFeature(ft,issue)
+      editable = attr.getTags().getBoolean("editable",False)
+      #attr.setHidden(not editable)
+      attr.getTags().set("dynform.readonly",not editable)
+      attr.setDataProfileName(ft_origin.get(attr.getName()).getDataProfileName())
+    """
+    # Filas (del modelo) seleccionadas. Las mismas para el formulario,
+    # la comprobacion y el guardado.
+    rows = list()
+    for row in xrange(selectionModel.getMinSelectionIndex(), selectionModel.getMaxSelectionIndex()+1):
+      if selectionModel.isSelectedIndex(row):
+        rows.append(self.tblIssues.convertRowIndexToModel(row))
+    if len(rows)==1:
+      f = store.createNewFeature(ft,report.getIssue(rows[0]))
     else:
       f = store.createNewFeature(ft,False)
+
+    # Campos que gestionan los correctores de las incidencias seleccionadas
+    # (None = sin restriccion).
+    fixerNames = self.getEditableAttributes(rows)
+    editableNames = set()
+
     dynformManager = DynFormLocator.getDynFormManager()
     x = f.getAsDynObject()
-    form = dynformManager.createJDynForm(ft)
+    formDef = dynformManager.getDefinition(ft)
+    for definition in formDef:
+      attr = ft.get(definition.getName())
+      editable = attr.getTags().getBoolean("editable",False)
+      if fixerNames != None:
+        editable = editable and attr.getName() in fixerNames
+      if editable:
+        editableNames.add(attr.getName())
+      definition.setReadOnly(not editable)
+      definition.getTags().set("dynform.readonly", not editable)
+      if attr.getDataProfileName() != None:
+        definition.setSubtype(attr.getDataProfileName())
+    form = dynformManager.createJDynForm(formDef)
     form.setValues(x)
     winManager = ToolsSwingLocator.getWindowManager()
     form.asJComponent().setPreferredSize(Dimension(500,400))
@@ -246,16 +284,80 @@ class PostValidatorPanel(FormPanel):
     dialog.show(winManager.MODE.DIALOG)
     if dialog.getAction() == winManager.BUTTON_OK:
       form.getValues(x)
-      for row in xrange(selectionModel.getMinSelectionIndex(), selectionModel.getMaxSelectionIndex()+1):
-        if selectionModel.isSelectedIndex(row):
-          row = self.tblIssues.convertRowIndexToModel(row)
-          issue = report.getIssue(row).getEditable()
-          for attr in ft:
-            if not attr.isHidden():
-              issue.set(attr.getName(), f.get(attr.getName()))
-          report.putIssue(row,issue)
+
+      # 1. Comprobar que los valores arreglan todas las incidencias seleccionadas
+      for row in rows:
+        issue = report.getIssue(row)
+        if not self.canFix(f, issue):
+          msg = self.getCanFixMessage(f, issue)
+          if msg != None:
+            msgbox(msg)
+          return
+
+      # 2. Guardar solo los campos habilitados en el formulario
+      for row in rows:
+        issue = report.getIssue(row).getEditable()
+        for name in editableNames:
+          issue.set(name, f.get(name))
+        report.putIssue(row,issue)
       report.refresh()
-      
+
+  def getEditableAttributes(self, rows):
+    """
+    Devuelve el conjunto de nombres de campos de la incidencia que se
+    pueden editar para las filas indicadas, o None si no hay restriccion.
+
+    - Una incidencia sin corrector no deja editar ningun campo.
+    - Un corrector que devuelve None no restringe (comportamiento anterior).
+    - Con varias filas, solo los campos comunes a todas.
+    - SELECTED ("Importar") es siempre editable.
+    """
+    result = None
+    restricted = False
+    for row in rows:
+      issue = self.report.getIssue(row)
+      if issue == None:
+        continue
+      fixer = None
+      fixerID = issue.get("FIXERID")
+      if fixerID != None:
+        fixer = self.importManager.getFixer(fixerID)
+      if fixer == None:
+        names = set()
+      else:
+        names = fixer.getEditableAttributes(issue)
+        if names == None:
+          continue
+        names = set(names)
+      if not restricted:
+        result = names
+        restricted = True
+      else:
+        result = result & names
+    if not restricted:
+      return None
+    result.add("SELECTED")
+    return result
+
+  def canFix(self, feature, issue):
+    fixerID=issue.get("FIXERID")
+    if fixerID==None:
+      return True
+    fixer = self.importManager.getFixer(fixerID)
+    if fixer==None:
+      return True
+    return fixer.canFix(feature, issue)
+
+  def getCanFixMessage(self, feature, issue):
+    fixerID=issue.get("FIXERID")
+    if fixerID==None:
+      return ""
+    fixer = self.importManager.getFixer(fixerID)
+    if fixer==None:
+      return ""
+    return fixer.getCanFixMessage(feature, issue)
+
+
   def setVisibleTaskStatus(self, visible):
     if not SwingUtilities.isEventDispatchThread():
       SwingUtilities.invokeLater(lambda :self.setVisibleTaskStatus(visible))
@@ -282,6 +384,7 @@ class PostValidatorPanel(FormPanel):
       self.btnVerAccidente2.setEnabled(False)
       self.btnModifyIssues.setEnabled(False)
       return 
+    row = self.tblIssues.convertRowIndexToModel(row)
     self.btnVerAccidente2.setEnabled(True)
     self.btnModifyIssues.setEnabled(True)
     model = self.tblIssues.getModel()
@@ -301,6 +404,8 @@ class PostValidatorPanel(FormPanel):
     self.btnClose.setEnabled(True)
 
     repo = arena2workspace.getStoresRepository()
+    self.currentRepository = repo
+
     accidentesStore = repo.getStore("ARENA2_ACCIDENTES")
     if self.filterPicker !=None:
       self.filterPicker.dispose()
@@ -353,9 +458,11 @@ class PostValidatorPanel(FormPanel):
 
     rules = list()
     n = 0
-    for rule in self.importManager.getRuleFactories():
+    for ruleFactory in self.importManager.getRuleFactories():
       if self.cltRules.getCheckedModel().isSelectedIndex(n):
-        rules.append(rule.create(workspace=self.getSelectedWorkspace()))
+        rule = ruleFactory.create(workspace=self.getSelectedWorkspace())
+        rule.setMode(RULE_MODE_VALIDATOR)
+        rules.append(rule)
       n+=1
     if len(rules)==0 :
       self.btnClose.setEnabled(True)
